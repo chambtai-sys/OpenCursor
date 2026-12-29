@@ -1,0 +1,44 @@
+name: Windows installer
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - run: node installer/build.js
+      - name: Write SHA-256
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash dist/OpenCursor-Setup.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  OpenCursor-Setup.exe" | Set-Content dist/OpenCursor-Setup.sha256 -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OpenCursor-Windows-Setup
+          path: |
+            dist/OpenCursor-Setup.exe
+            dist/OpenCursor-Setup.sha256
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: OpenCursor-Windows-Setup
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        run: gh release create "$TAG" OpenCursor-Setup.exe OpenCursor-Setup.sha256 --generate-notes

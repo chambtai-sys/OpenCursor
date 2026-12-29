@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="__SESSION_TOKEN__">
+  <title>OpenCursor</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 14 20 6l14 8-14 8z"/><path d="m6 21 14 8 14-8M6 28l14 8 14-8" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><strong>OpenCursor</strong><small>DESKTOP AGENT</small></div>
+      </div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav>
+        <button class="nav active" data-page="workspace"><span class="nav-icon">▦</span> Desktop</button>
+        <button class="nav" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+        <button class="nav" data-page="guide"><span class="nav-icon">ⓘ</span> Quick guide</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-icon">▣</div>
+        <div><strong>Windows desktop</strong><small>Local control</small></div>
+        <span class="local-dot"></span>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar"><div><span class="top-icon">◈</span> Desktop workspace</div><span class="status" id="status"><i></i> Ready</span></header>
+      <section id="workspace" class="page">
+        <div class="heading"><div class="eyebrow">COMPUTER CONTROL</div><h1>Desktop workspace</h1><p>Give your assistant a task and follow its progress in real time.</p></div>
+        <div class="workspace-grid">
+          <div class="primary">
+            <section class="panel monitor">
+              <div class="panel-head"><div class="panel-title"><span class="screen-icon">▣</span> Screen view</div><button class="subtle" id="preview">Capture preview</button></div>
+              <div class="screen" id="screen">
+                <div class="art" id="art">
+                  <svg viewBox="0 0 600 300" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="edge" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#b8a5ff"/><stop offset="1" stop-color="#6251bf"/></linearGradient>
+                      <linearGradient id="glass" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#423570"/><stop offset="1" stop-color="#1c1938"/></linearGradient>
+                      <radialGradient id="halo"><stop stop-color="#7956e6" stop-opacity=".46"/><stop offset="1" stop-color="#7956e6" stop-opacity="0"/></radialGradient>
+                      <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#9a86f2" stroke-opacity=".13"/></pattern>
+                    </defs>
+                    <rect width="600" height="300" fill="url(#grid)"/>
+                    <ellipse cx="300" cy="150" rx="245" ry="145" fill="url(#halo)"/>
+                    <g transform="translate(0 4)">
+                      <path d="m162 207 140 64 142-68-142-63z" fill="#272044" stroke="#6653ad" stroke-opacity=".6"/>
+                      <path d="m177 204 125 57 126-60-126-57z" fill="none" stroke="#826bd0" stroke-opacity=".32"/>
+                      <path d="M197 89 318 48l92 39v105l-123 48-90-43z" fill="#1d1837" stroke="#7562bd" stroke-width="2"/>
+                      <path d="m197 89 91 39 122-41-92-39z" fill="#524187" stroke="url(#edge)" stroke-width="2"/>
+                      <path d="m197 89 91 39v112l-91-43z" fill="url(#glass)" stroke="url(#edge)" stroke-width="2"/>
+                      <path d="m288 128 122-41v105l-122 48z" fill="#322858" stroke="url(#edge)" stroke-width="2"/>
+                      <path d="m299 136 100-34v74l-100 39z" fill="#1d1938" stroke="#7963c8"/>
+                      <path d="m311 146 52-18m-52 29 70-24m-70 35 40-14" stroke="#9b83f0" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+                      <path d="m207 108 69 30v79l-69-32z" fill="#272044" stroke="#6d5bb1"/>
+                      <path d="m219 126 43 19m-43-8 30 13" stroke="#8170c4" stroke-width="3" stroke-linecap="round"/>
+                      <path d="m367 162 7 33 7-13 14-5z" fill="#e2d8ff" stroke="#a48aff" stroke-width="2" stroke-linejoin="round"/>
+                    </g>
+                    <g fill="#aa95ff"><circle cx="138" cy="96" r="2"/><circle cx="456" cy="112" r="2.5"/><circle cx="469" cy="185" r="1.8"/><circle cx="158" cy="169" r="1.6"/></g>
+                    <path d="M145 122v12m-6-6h12M445 54v12m-6-6h12" stroke="#a28cff" stroke-width="1.5" opacity=".7"/>
+                  </svg>
+                </div>
+                <img id="screen-image" alt="Latest desktop capture" hidden>
+              </div>
+              <div class="screen-foot"><span><i class="dot"></i> <span id="screen-label">Screen capture is off</span></span><span id="dimensions">PRIMARY DISPLAY</span></div>
+            </section>
+            <section class="panel composer">
+              <div class="panel-title"><span class="spark">✦</span> New task</div>
+              <label class="sr-only" for="task">Describe your task</label>
+              <textarea id="task" placeholder="Describe what you want to do on your computer…" maxlength="8000"></textarea>
+              <div class="composer-actions">
+                <button id="mic" class="subtle">♩ <span>Voice input</span></button>
+                <button class="primary-button" id="start">Run task <span>↗</span></button>
+                <button class="stop-button" id="stop" hidden>■ Stop</button>
+              </div>
+              <div class="suggestions"><span>Try a task</span><button data-task="Open Notepad and write a short checklist for planning my week.">Write a checklist</button><button data-task="Open Calculator and calculate 248 times 36.">Use Calculator</button></div>
+            </section>
+          </div>
+          <section class="panel activity">
+            <div class="panel-head"><div class="panel-title"><span class="pulse-icon">⌁</span> Activity</div><span class="count" id="step">0 steps</span></div>
+            <div class="activity-body" id="events"><div class="empty"><div class="empty-icon">⌁</div><strong>Nothing running yet</strong><p>Task updates and actions will appear here.</p></div></div>
+            <div id="review" class="review" hidden><strong>Review requested actions</strong><div id="review-content"></div><div class="review-buttons"><button id="deny" class="subtle">Reject</button><button id="approve" class="primary-button">Approve</button></div></div>
+          </section>
+        </div>
+        <div class="notice"><span>◈</span> Independent desktop agent. Screen captures are sent to <span id="active-provider">OpenAI</span> during tasks. You can stop at any time.</div>
+      </section>
+      <section id="settings" class="page" hidden>
+        <div class="heading"><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p>Configure the model and how desktop actions are reviewed.</p></div>
+        <div class="panel settings-panel">
+          <h2>AI provider</h2>
+          <label for="provider">Provider</label><select id="provider"></select>
+          <div id="base-field" hidden>
+            <label for="base">API base URL</label><input id="base" placeholder="https://example.com/v1" spellcheck="false">
+          </div>
+          <label for="key">API key</label><input type="password" id="key" autocomplete="off" placeholder="Enter provider API key">
+          <p class="hint" id="key-status">Your key stays in this local server process until it closes.</p>
+          <label class="check"><input type="checkbox" id="clear-key"> Clear saved key for this provider</label>
+          <label for="model">Model ID</label><input id="model" spellcheck="false">
+          <p class="hint">Choose a vision-capable model that can return JSON. OpenAI uses its native computer tool.</p>
+          <label class="check"><input type="checkbox" id="auto"> Automatically execute action batches</label>
+          <p class="hint">Off by default. API safety checks always require review. Automatic mode can interact with any visible app.</p>
+          <button id="save" class="primary-button">Save settings</button>
+        </div>
+      </section>
+      <section id="guide" class="page" hidden>
+        <div class="heading"><div class="eyebrow">GETTING STARTED</div><h1>Quick guide</h1><p>Use the companion with your Windows desktop.</p></div>
+        <div class="panel settings-panel guide-panel">
+          <h2>1. Connect a provider</h2><p>Open Settings, choose a provider and model, and enter its API key. Ollama can run locally without a key. Cloud providers may charge for usage.</p>
+          <h2>2. Start a task</h2><p>Return to Desktop, describe a task or use Voice input, then select Run task. You have five seconds to switch to the app you want to control. Keep it visible on your primary display.</p>
+          <h2>3. Review and stop</h2><p>Approve each proposed action batch. Select Stop to prevent further actions, or hold Escape during a desktop action. The current short input may finish first.</p>
+          <h2>Privacy</h2><p>Screen captures are sent to your selected provider for analysis. Browser voice recognition may use the browser provider’s speech service. Avoid displaying secrets during tasks.</p>
+          <button id="restart-guide" class="subtle">Open first-run guide</button>
+        </div>
+      </section>
+      <dialog id="onboarding" class="onboarding">
+        <div class="onboard-mark">◈</div>
+        <div class="eyebrow" id="onboard-step">GETTING STARTED · 1 OF 3</div>
+        <h2 id="onboard-title">Welcome to OpenCursor</h2>
+        <p id="onboard-text"></p>
+        <div class="onboard-progress" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="onboard-actions">
+          <button id="onboard-skip" class="subtle">Skip guide</button>
+          <button id="onboard-next" class="primary-button">Continue</button>
+        </div>
+      </dialog>
+      <div class="toast" id="toast" role="status" hidden></div>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
