@@ -75,3 +75,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for provider changes and testing. Coding 
 ## License
 
 OpenCursor is available under the [MIT License](LICENSE). The bundled Node.js runtime includes its own license notices.
+
+For MacOS and Linux soon!
