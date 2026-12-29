@@ -41,4 +41,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
-        run: gh release create "$TAG" OpenCursor-Setup.exe OpenCursor-Setup.sha256 --generate-notes
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" OpenCursor-Setup.exe OpenCursor-Setup.sha256
+          else
+            gh release create "$TAG" OpenCursor-Setup.exe OpenCursor-Setup.sha256 --generate-notes
+          fi
